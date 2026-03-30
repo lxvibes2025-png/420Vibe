@@ -1,0 +1,96 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* ── 420 Vibes – globale Basis-Styles ───────────────────────────────────── */
+
+/* Schriftarten */
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Verhindert Schrift-Zoom beim Fokus von Input-Feldern auf iOS */
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── Viewport & Body ─────────────────────────────────────────────────────── */
+
+html {
+  /* dvh = dynamic viewport height – berücksichtigt Browser-Chrome auf Mobile */
+  height: 100%;
+  /* Ermöglicht env(safe-area-inset-*) zu funktionieren */
+  background: #050505;
+}
+
+body {
+  height: 100%;
+  background: #050505;
+  /* Kein Body-Scroll – die App verwaltet Scrollen selbst */
+  overflow: hidden;
+  /* Verhindert Bounce-Effekt auf iOS */
+  overscroll-behavior: none;
+  /* Safe-Area-Padding für Statusbar oben */
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* ── Touch-Optimierungen ────────────────────────────────────────────────── */
+
+/* Buttons & Links: kein Tap-Highlight auf Mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Inputs: kein Zoom auf iOS beim Fokus (16px Mindestgröße) */
+input, textarea, select {
+  font-size: max(16px, 1em);
+}
+
+/* ── Scrollbar ausblenden ───────────────────────────────────────────────── */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Animationen ────────────────────────────────────────────────────────── */
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Responsive Schriftgrößen ───────────────────────────────────────────── */
+/*
+  Auf Handys: 14-16px
+  Auf Tablets: bis 17px
+  clamp(min, preferred, max)
+*/
+:root {
+  --font-size: clamp(14px, 3.8vw, 17px);
+  --safe-top:    env(safe-area-inset-top,    0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left:   env(safe-area-inset-left,   0px);
+  --safe-right:  env(safe-area-inset-right,  0px);
+}
+
+/* Überschreibe den theme.css font-size nur, wenn die Variable gesetzt ist */
+html {
+  font-size: var(--font-size);
+}
